@@ -1,0 +1,7 @@
+urn:demo:low              ELIGIBLE         
+urn:demo:medium           ELIGIBLE         
+urn:demo:high             ELIGIBLE         
+urn:demo:blocked-case     DENIED           blocked supplier
+urn:demo:unknown-case     REVIEW_REQUIRED  supplier status unknown
+urn:demo:rejected         DENIED           MANAGER rejected
+urn:demo:unauthorized     REVIEW_REQUIRED  MANAGER approval missing

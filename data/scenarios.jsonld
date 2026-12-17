@@ -1,0 +1,211 @@
+{
+  "@context": {
+    "@vocab": "https://example.org/purchase#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "parent": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "domain": {
+      "@id": "rdfs:domain",
+      "@type": "@id"
+    },
+    "range": {
+      "@id": "rdfs:range",
+      "@type": "@id"
+    },
+    "requester": {
+      "@type": "@id"
+    },
+    "manager": {
+      "@type": "@id"
+    },
+    "supplier": {
+      "@type": "@id"
+    },
+    "approval": {
+      "@type": "@id"
+    },
+    "approver": {
+      "@type": "@id"
+    },
+    "amount": {
+      "@type": "xsd:integer"
+    },
+    "@base": "https://example.org/purchase#",
+    "PurchaseRequest": "https://example.org/purchase#PurchaseRequest",
+    "Employee": "https://example.org/purchase#Employee",
+    "Manager": "https://example.org/purchase#Manager",
+    "FinanceReviewer": "https://example.org/purchase#FinanceReviewer",
+    "Supplier": "https://example.org/purchase#Supplier",
+    "Approval": "https://example.org/purchase#Approval",
+    "supplierStatus": "https://example.org/purchase#supplierStatus",
+    "decision": "https://example.org/purchase#decision",
+    "approvalFor": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "urn:demo:alice",
+      "@type": "Employee",
+      "manager": "urn:demo:bob"
+    },
+    {
+      "@id": "urn:demo:bob",
+      "@type": "Manager"
+    },
+    {
+      "@id": "urn:demo:carol",
+      "@type": "FinanceReviewer"
+    },
+    {
+      "@id": "urn:demo:outsider",
+      "@type": "Employee"
+    },
+    {
+      "@id": "urn:demo:safe",
+      "@type": "Supplier",
+      "supplierStatus": "ACTIVE"
+    },
+    {
+      "@id": "urn:demo:blocked",
+      "@type": "Supplier",
+      "supplierStatus": "BLOCKED"
+    },
+    {
+      "@id": "urn:demo:unknown",
+      "@type": "Supplier"
+    },
+    {
+      "@id": "urn:demo:low",
+      "@type": "PurchaseRequest",
+      "requester": "urn:demo:alice",
+      "supplier": "urn:demo:safe",
+      "amount": 300,
+      "approval": [
+        "urn:demo:low-m-yes"
+      ]
+    },
+    {
+      "@id": "urn:demo:medium",
+      "@type": "PurchaseRequest",
+      "requester": "urn:demo:alice",
+      "supplier": "urn:demo:safe",
+      "amount": 750,
+      "approval": [
+        "urn:demo:medium-m-yes"
+      ]
+    },
+    {
+      "@id": "urn:demo:high",
+      "@type": "PurchaseRequest",
+      "requester": "urn:demo:alice",
+      "supplier": "urn:demo:safe",
+      "amount": 1500,
+      "approval": [
+        "urn:demo:high-m-yes",
+        "urn:demo:high-f-yes"
+      ]
+    },
+    {
+      "@id": "urn:demo:blocked-case",
+      "@type": "PurchaseRequest",
+      "requester": "urn:demo:alice",
+      "supplier": "urn:demo:blocked",
+      "amount": 300,
+      "approval": [
+        "urn:demo:blocked-case-m-yes"
+      ]
+    },
+    {
+      "@id": "urn:demo:unknown-case",
+      "@type": "PurchaseRequest",
+      "requester": "urn:demo:alice",
+      "supplier": "urn:demo:unknown",
+      "amount": 300,
+      "approval": [
+        "urn:demo:unknown-case-m-yes"
+      ]
+    },
+    {
+      "@id": "urn:demo:rejected",
+      "@type": "PurchaseRequest",
+      "requester": "urn:demo:alice",
+      "supplier": "urn:demo:safe",
+      "amount": 300,
+      "approval": [
+        "urn:demo:rejected-m-no"
+      ]
+    },
+    {
+      "@id": "urn:demo:unauthorized",
+      "@type": "PurchaseRequest",
+      "requester": "urn:demo:alice",
+      "supplier": "urn:demo:safe",
+      "amount": 300,
+      "approval": [
+        "urn:demo:unauthorized-fake"
+      ]
+    },
+    {
+      "@id": "urn:demo:low-m-yes",
+      "@type": "Approval",
+      "approver": "urn:demo:bob",
+      "decision": "APPROVE",
+      "approvalFor": "urn:demo:low"
+    },
+    {
+      "@id": "urn:demo:medium-m-yes",
+      "@type": "Approval",
+      "approver": "urn:demo:bob",
+      "decision": "APPROVE",
+      "approvalFor": "urn:demo:medium"
+    },
+    {
+      "@id": "urn:demo:high-m-yes",
+      "@type": "Approval",
+      "approver": "urn:demo:bob",
+      "decision": "APPROVE",
+      "approvalFor": "urn:demo:high"
+    },
+    {
+      "@id": "urn:demo:high-f-yes",
+      "@type": "Approval",
+      "approver": "urn:demo:carol",
+      "decision": "APPROVE",
+      "approvalFor": "urn:demo:high"
+    },
+    {
+      "@id": "urn:demo:blocked-case-m-yes",
+      "@type": "Approval",
+      "approver": "urn:demo:bob",
+      "decision": "APPROVE",
+      "approvalFor": "urn:demo:blocked-case"
+    },
+    {
+      "@id": "urn:demo:unknown-case-m-yes",
+      "@type": "Approval",
+      "approver": "urn:demo:bob",
+      "decision": "APPROVE",
+      "approvalFor": "urn:demo:unknown-case"
+    },
+    {
+      "@id": "urn:demo:rejected-m-no",
+      "@type": "Approval",
+      "approver": "urn:demo:bob",
+      "decision": "REJECT",
+      "approvalFor": "urn:demo:rejected"
+    },
+    {
+      "@id": "urn:demo:unauthorized-fake",
+      "@type": "Approval",
+      "approver": "urn:demo:outsider",
+      "decision": "APPROVE",
+      "approvalFor": "urn:demo:unauthorized"
+    }
+  ]
+}

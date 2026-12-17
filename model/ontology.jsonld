@@ -1,0 +1,133 @@
+{
+  "@context": {
+    "@vocab": "https://example.org/purchase#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "parent": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "domain": {
+      "@id": "rdfs:domain",
+      "@type": "@id"
+    },
+    "range": {
+      "@id": "rdfs:range",
+      "@type": "@id"
+    },
+    "requester": {
+      "@type": "@id"
+    },
+    "manager": {
+      "@type": "@id"
+    },
+    "supplier": {
+      "@type": "@id"
+    },
+    "approval": {
+      "@type": "@id"
+    },
+    "approver": {
+      "@type": "@id"
+    },
+    "amount": {
+      "@type": "xsd:integer"
+    },
+    "@base": "https://example.org/purchase#",
+    "PurchaseRequest": "https://example.org/purchase#PurchaseRequest",
+    "Employee": "https://example.org/purchase#Employee",
+    "Manager": "https://example.org/purchase#Manager",
+    "FinanceReviewer": "https://example.org/purchase#FinanceReviewer",
+    "Supplier": "https://example.org/purchase#Supplier",
+    "Approval": "https://example.org/purchase#Approval",
+    "supplierStatus": "https://example.org/purchase#supplierStatus",
+    "decision": "https://example.org/purchase#decision",
+    "approvalFor": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://example.org/purchase#PurchaseRequest",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "https://example.org/purchase#Employee",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "https://example.org/purchase#Manager",
+      "@type": "rdfs:Class",
+      "parent": "https://example.org/purchase#Employee"
+    },
+    {
+      "@id": "https://example.org/purchase#FinanceReviewer",
+      "@type": "rdfs:Class",
+      "parent": "https://example.org/purchase#Employee"
+    },
+    {
+      "@id": "https://example.org/purchase#Supplier",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "https://example.org/purchase#Approval",
+      "@type": "rdfs:Class"
+    },
+    {
+      "@id": "https://example.org/purchase#requester",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#PurchaseRequest",
+      "range": "https://example.org/purchase#Employee"
+    },
+    {
+      "@id": "https://example.org/purchase#manager",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#Employee",
+      "range": "https://example.org/purchase#Manager"
+    },
+    {
+      "@id": "https://example.org/purchase#supplier",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#PurchaseRequest",
+      "range": "https://example.org/purchase#Supplier"
+    },
+    {
+      "@id": "https://example.org/purchase#approval",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#PurchaseRequest",
+      "range": "https://example.org/purchase#Approval"
+    },
+    {
+      "@id": "https://example.org/purchase#approver",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#Approval",
+      "range": "https://example.org/purchase#Employee"
+    },
+    {
+      "@id": "https://example.org/purchase#amount",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#PurchaseRequest",
+      "range": "xsd:integer"
+    },
+    {
+      "@id": "https://example.org/purchase#supplierStatus",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#Supplier",
+      "range": "xsd:string"
+    },
+    {
+      "@id": "https://example.org/purchase#decision",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#Approval",
+      "range": "xsd:string"
+    },
+    {
+      "@id": "https://example.org/purchase#approvalFor",
+      "@type": "rdf:Property",
+      "domain": "https://example.org/purchase#Approval",
+      "range": "https://example.org/purchase#PurchaseRequest"
+    }
+  ]
+}

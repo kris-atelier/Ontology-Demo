@@ -1,0 +1,58 @@
+{
+  "request": "urn:demo:medium",
+  "policy_version": "2.0.0",
+  "ontology_sha256": "7b66d225b4b1b0d10f01d112e4bee432d8e15a118121dd491a9533f197ada107",
+  "facts_sha256": "c98b0912fd0cecbb0fb720f8992cd1de251c4e9b9bcdb0d2028866328ea4ddc2",
+  "policy_sha256": "e710f9025d3c363c40aea66f1a0383cb3877f8a6133f1f9226bac15bbaf2271c",
+  "decision": "REVIEW_REQUIRED",
+  "denied_reasons": [],
+  "review_reasons": [
+    "FINANCE approval missing"
+  ],
+  "trace": [
+    {
+      "rule": "R-SUPPLIER",
+      "evidence": [
+        "urn:demo:safe"
+      ],
+      "outcome": "ACTIVE"
+    },
+    {
+      "rule": "R-MANAGER",
+      "evidence": [
+        "urn:demo:alice",
+        "urn:demo:bob"
+      ],
+      "outcome": "RESOLVED"
+    },
+    {
+      "rule": "R-THRESHOLD",
+      "evidence": [
+        "urn:demo:medium"
+      ],
+      "outcome": "750 >= 500: True"
+    },
+    {
+      "rule": "R-AUTH",
+      "evidence": [
+        "urn:demo:medium-m-yes",
+        "urn:demo:bob"
+      ],
+      "outcome": "MANAGER: APPROVE; types=['Manager', 'Employee']"
+    },
+    {
+      "rule": "R-VOTE",
+      "evidence": [
+        "urn:demo:medium"
+      ],
+      "outcome": "MANAGER: APPROVE"
+    },
+    {
+      "rule": "R-VOTE",
+      "evidence": [
+        "urn:demo:medium"
+      ],
+      "outcome": "FINANCE: MISSING"
+    }
+  ]
+}
